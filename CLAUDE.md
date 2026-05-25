@@ -1,0 +1,45 @@
+# nuxt3_site_layer – Coding Rules
+
+Geteilter **Nuxt-3-Layer für statische Marketing-/Produkt-Seiten**. Wird via
+`extends: ['../nuxt3_site_layer']` eingebunden. Siehe `README.md` für die Übersicht.
+
+## Environment
+
+- **Vue 3** (Composition API, `<script setup>`), **Nuxt 3**, **Vuetify 3**
+- **@nuxtjs/i18n** (de Default ohne Prefix, en unter `/en`), **@nuxt/content** (Markdown)
+- **IMPORTANT:** Nuxt **3** — keine Vue-2/Nuxt-2/Vuetify-2-Syntax.
+
+## Abgrenzung (Kernpunkt)
+
+Dieser Layer ist **bewusst minimal**: nur Präsentation. **Kein** Auth/JWT, **kein**
+Pinia-Auth-Store, **kein** API-Client, **kein** Editor, **kein** Tracking. Wer Auth/API
+braucht, nimmt den vollen `../nuxt3_layer`. Wer eine reine Marketing-/Landing-Seite
+baut, nimmt diesen hier.
+
+## Was der Layer liefert
+
+- `plugins/vuetify.ts` — `createVuetify()` + Registrierung (OHNE den wirft Vuetify
+  „Could not find defaults instance"). Theme = neutrale Platzhalter, default `light`.
+- `vite-plugin-vuetify`-Hook in `nuxt.config.ts` (Auto-Import/Treeshaking).
+- i18n-Setup + `components/LanguageSwitcher.vue`.
+- `@nuxt/content`-Setup (content/ liegt im Projekt).
+- `assets/styles/{variables,vuetify,app}.scss`, `error.vue`, minimales `layouts/default.vue`,
+  `app.config.ts` (Firmendaten-Defaults).
+
+## Regeln für konsumierende Projekte
+
+- **Config frei von projektspezifischen Werten halten** ist Sache des Layers — App-Name,
+  URL, Port, Markenfarben, Firmendaten gehören ins Projekt (`runtimeConfig`/`app.config.ts`).
+- Eigene Dateien mit gleichem Pfad **überschreiben** die des Layers (ganz, kein Teil-Merge);
+  Ausnahme: `locales/*.json` und `app.config.ts` werden **gemergt** (Projekt gewinnt).
+- **Vuetify soweit möglich**, Layout mit `v-container`/`v-row`/`v-col` — **keine** alten
+  `.section`/`.corset`-Helper.
+- HTML/Vue-Tags **kompakt auf einer Zeile**.
+- **Bei Design-/Farb-/Layout-Entscheidungen nachfragen** — Vorschlag mit Begründung,
+  nicht stillschweigend festlegen.
+
+## Workflow
+
+- **Server NIE selbst (neu)starten** — der User startet `npm run dev` selbst.
+  `npm install` ist ok.
+- Kommunikation auf Deutsch.

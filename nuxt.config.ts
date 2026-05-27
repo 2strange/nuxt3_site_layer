@@ -1,40 +1,57 @@
-import { createResolver } from '@nuxt/kit'
-
 // Minimaler Nuxt-3-Layer für STATISCHE Marketing-/Produkt-Seiten.
 // Bringt den präsentationalen Haus-Stil OHNE Auth/JWT/Pinia-Auth/API-Client/Editor:
-// Vuetify 3 (inkl. createVuetify-Plugin!), i18n (de Default / en), @nuxt/content,
-// LanguageSwitcher, Base-Styles, error.vue.
+// Vuetify 3 (via offiziellem vuetify-nuxt-module), i18n (de Default / en),
+// @nuxt/content, LanguageSwitcher, Base-Styles, error.vue.
 // Einbinden via `extends: ['../nuxt3_site_layer']` in der nuxt.config des Projekts.
 //
-// WICHTIG: frei von projektspezifischen Werten (URL, App-Name, Port) halten — die
-// kommen im konsumierenden Projekt via runtimeConfig / app.config.
-const { resolve } = createResolver(import.meta.url)
+// WICHTIG: frei von projektspezifischen Werten (URL, App-Name, Port, Brand-Farben)
+// halten — die kommen im konsumierenden Projekt via runtimeConfig / app.config /
+// eigenem vuetify-Theme-Override.
+
+// Neutrale Default-Theme-Farben (Haus-Default, KEINE Brand-Palette). Konsumprojekte
+// überschreiben das Theme app-seitig via eigenem `vuetify.vuetifyOptions.theme`.
+const THEME_COLORS = {
+  primary: '#1976D2',
+  secondary: '#FF8F00',
+  accent: '#424242',
+  info: '#26A69A',
+  warning: '#FFC107',
+  error: '#FF3D00',
+  success: '#00E676',
+}
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
 
-  // Vuetify 3 wie im Haus-Stil: Auto-Import/Treeshaking via vite-plugin-vuetify,
-  // Instanziierung via plugins/vuetify.ts (createVuetify).
+  // Vuetify 3 via OFFIZIELLES Modul. Ersetzt das frühere handgerollte Setup
+  // (vite-plugin-vuetify-Hook + manuelles createVuetify-Plugin), das beim
+  // SSR/Prerender Vuetifys globale main.sass (.v-application font-family + Grid/
+  // Utilities) NICHT ins ausgelieferte CSS emittierte → ungestylte (Serif)
+  // Static-Builds. Das Modul macht die SSR-Style-Emission korrekt out-of-the-box
+  // (Auto-Import/Treeshaking inklusive).
   modules: [
     '@nuxt/content',
     '@nuxtjs/i18n',
-    (_options, nuxt) => {
-      nuxt.hooks.hook('vite:extendConfig', async (config) => {
-        const vuetify = (await import('vite-plugin-vuetify')).default
-        config.plugins = config.plugins || []
-        config.plugins.push(vuetify({ autoImport: true, styles: { configFile: resolve('./assets/styles/vuetify.scss') } }))
-      })
-    },
+    'vuetify-nuxt-module',
   ],
 
+  vuetify: {
+    vuetifyOptions: {
+      icons: { defaultSet: 'mdi' },
+      theme: {
+        defaultTheme: 'light',
+        themes: {
+          light: { dark: false, colors: THEME_COLORS },
+          dark:  { dark: true,  colors: THEME_COLORS },
+        },
+      },
+    },
+  },
+
   css: [
-    'vuetify/styles',
     '@mdi/font/css/materialdesignicons.css',
     '~/assets/styles/app.scss',
   ],
-
-  build: { transpile: ['vuetify'] },
-  vite: { ssr: { noExternal: ['vuetify'] } },
 
   // Generische Defaults — Projekte MÜSSEN appName/appUrl/contactMail überschreiben.
   runtimeConfig: {

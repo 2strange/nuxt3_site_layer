@@ -1,6 +1,6 @@
 {
   "name": "nuxt3-site-layer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Minimaler Nuxt 3 Layer für statische Marketing-/Produkt-Seiten — Vuetify 3, i18n, @nuxt/content, ohne Auth/API/Editor. Einbinden via extends: ['../nuxt3_site_layer'].",
@@ -17,12 +17,12 @@
     "@nuxtjs/i18n": "^9.5.6",
     "vue": "^3.5.13",
     "vue-router": "^4.4.5",
-    "vuetify": "^3.7.5"
+    "vuetify": "^3.7.5",
+    "vuetify-nuxt-module": "^0.19.5"
   },
   "devDependencies": {
     "nuxt": "^3.14.0",
     "sass-embedded": "^1.81.0",
-    "typescript": "^5.6.3",
-    "vite-plugin-vuetify": "^2.0.4"
+    "typescript": "^5.6.3"
   }
 }

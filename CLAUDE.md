@@ -18,12 +18,14 @@ baut, nimmt diesen hier.
 
 ## Was der Layer liefert
 
-- `plugins/vuetify.ts` — `createVuetify()` + Registrierung (OHNE den wirft Vuetify
-  „Could not find defaults instance"). Theme = neutrale Platzhalter, default `light`.
-- `vite-plugin-vuetify`-Hook in `nuxt.config.ts` (Auto-Import/Treeshaking).
+- **Vuetify 3 via offizielles `vuetify-nuxt-module`** (`nuxt.config.ts` → `modules`
+  + `vuetify.vuetifyOptions`): übernimmt createVuetify, Auto-Import/Treeshaking UND
+  die korrekte SSR-Style-Emission beim Prerender (kein handgerolltes
+  vite-plugin-vuetify + createVuetify-Plugin mehr). Theme = neutrale Platzhalter,
+  default `light` — Apps überschreiben via eigenem `vuetify.vuetifyOptions.theme`.
 - i18n-Setup + `components/LanguageSwitcher.vue`.
 - `@nuxt/content`-Setup (content/ liegt im Projekt).
-- `assets/styles/{variables,vuetify,app}.scss`, `error.vue`, minimales `layouts/default.vue`,
+- `assets/styles/{variables,app}.scss`, `error.vue`, minimales `layouts/default.vue`,
   `app.config.ts` (Firmendaten-Defaults).
 
 ## Regeln für konsumierende Projekte

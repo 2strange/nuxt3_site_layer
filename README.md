@@ -12,8 +12,9 @@ oder Editor. Schwester des vollen [`nuxt3_layer`](../nuxt3_layer), der die App-S
 
 ## Was drin ist
 
-- **Vuetify 3** inkl. `plugins/vuetify.ts` (`createVuetify`) — verhindert den
-  Klassiker „[Vuetify] Could not find defaults instance".
+- **Vuetify 3** via offizielles **`vuetify-nuxt-module`** (`nuxt.config.ts` →
+  `modules` + `vuetify.vuetifyOptions`) — übernimmt createVuetify, Auto-Import/
+  Treeshaking und die **korrekte SSR-Style-Emission** beim Prerender.
 - **i18n** (`@nuxtjs/i18n`, de Default ohne Prefix / en unter `/en`) + `LanguageSwitcher`.
 - **@nuxt/content** für versioniertes Markdown (kein CMS).
 - Base-SCSS (`assets/styles/*`), `error.vue`, minimales `layouts/default.vue`,
@@ -35,8 +36,9 @@ export default defineNuxtConfig({
 })
 ```
 
-Das Projekt braucht die Layer-Dependencies (vuetify, @nuxt/content, @nuxtjs/i18n,
-@mdi/font, vue, vue-router) in seiner eigenen `package.json` — siehe hiesige
+Das Projekt braucht die Layer-Dependencies (vuetify, vuetify-nuxt-module,
+@nuxt/content, @nuxtjs/i18n, @mdi/font, vue, vue-router) in seiner eigenen
+`package.json` — siehe hiesige
 `package.json`. Eigene `pages/`, `content/<locale>/`, `locales/{de,en}.json`,
 `layouts/default.vue` und `app.config.ts` **überschreiben/mergen** mit dem Layer.
 

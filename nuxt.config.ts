@@ -1,3 +1,5 @@
+import { createResolver } from '@nuxt/kit'
+
 // Minimaler Nuxt-3-Layer für STATISCHE Marketing-/Produkt-Seiten.
 // Bringt den präsentationalen Haus-Stil OHNE Auth/JWT/Pinia-Auth/API-Client/Editor:
 // Vuetify 3 (inkl. createVuetify-Plugin!), i18n (de Default / en), @nuxt/content,
@@ -6,6 +8,8 @@
 //
 // WICHTIG: frei von projektspezifischen Werten (URL, App-Name, Port) halten — die
 // kommen im konsumierenden Projekt via runtimeConfig / app.config.
+const { resolve } = createResolver(import.meta.url)
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
 
@@ -18,7 +22,7 @@ export default defineNuxtConfig({
       nuxt.hooks.hook('vite:extendConfig', async (config) => {
         const vuetify = (await import('vite-plugin-vuetify')).default
         config.plugins = config.plugins || []
-        config.plugins.push(vuetify({ autoImport: true, styles: { configFile: 'assets/styles/vuetify.scss' } }))
+        config.plugins.push(vuetify({ autoImport: true, styles: { configFile: resolve('./assets/styles/vuetify.scss') } }))
       })
     },
   ],

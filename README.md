@@ -5,6 +5,11 @@ präsentationalen Haus-Stil mit — **ohne** Auth/JWT, Pinia-Auth-Store, API-Cli
 oder Editor. Schwester des vollen [`nuxt3_layer`](../nuxt3_layer), der die App-Seite
 (Auth/API/Stores) abdeckt.
 
+> **Stand (2026-05-27):** Public GitHub-Repo
+> [`github.com/2strange/nuxt3_site_layer`](https://github.com/2strange/nuxt3_site_layer)
+> (Branch `main` = stabil, `claude` = Claude-getriebene Änderungen). Konsumieren
+> lokal via Sibling-Pfad oder remote via `extends: ['github:2strange/nuxt3_site_layer#main']`.
+
 ## Was drin ist
 
 - **Vuetify 3** inkl. `plugins/vuetify.ts` (`createVuetify`) — verhindert den
@@ -24,7 +29,7 @@ Eine Marketing-Seite braucht das nicht (Datensparsamkeit).
 ```ts
 // nuxt.config.ts des Projekts
 export default defineNuxtConfig({
-  extends: ['../nuxt3_site_layer'],
+  extends: ['../nuxt3_site_layer'],   // lokal; oder remote: ['github:2strange/nuxt3_site_layer#main']
   devServer: { port: 3003 },
   runtimeConfig: { public: { appName: 'Meine App', appUrl: 'https://app.example.com', contactMail: 'info@example.com' } },
 })

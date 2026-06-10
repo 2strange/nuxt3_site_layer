@@ -42,6 +42,20 @@ Das Projekt braucht die Layer-Dependencies (vuetify, vuetify-nuxt-module,
 `package.json`. Eigene `pages/`, `content/<locale>/`, `locales/{de,en}.json`,
 `layouts/default.vue` und `app.config.ts` **überschreiben/mergen** mit dem Layer.
 
+## Theming: THEME_COLORS vs. variables.scss
+
+Die Default-Farben existieren **bewusst doppelt** (bekanntes Duplikat, nicht
+stillschweigend zusammenführen):
+
+- **`nuxt.config.ts` → `THEME_COLORS`** = Quelle für das **Vuetify-Runtime-Theme**
+  (alles, was Vuetify-Komponenten über `color="primary"` etc. einfärbt).
+  Konsumprojekte überschreiben das via eigenem `vuetify.vuetifyOptions.theme`.
+- **`assets/styles/variables.scss` → `$brand-primary`/`$brand-secondary`** = Quelle
+  für **eigenes SCSS-Styling** (Compile-Zeit). Konsumprojekte überschreiben die
+  Datei komplett mit einer eigenen `assets/styles/variables.scss`.
+
+Wer Default-Farben im Layer ändert, hält **beide Stellen synchron**.
+
 ## Konventionen
 
 - **Vuetify soweit möglich**, Layout mit `v-container`/`v-row`/`v-col` — **keine**

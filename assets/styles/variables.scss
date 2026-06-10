@@ -1,3 +1,9 @@
 // Brand-Variablen — pro Seite überschreibbar.
+//
+// BEKANNTES DUPLIKAT (bewusst, NICHT stillschweigend auflösen): die gleichen
+// Hex-Werte stehen auch als THEME_COLORS in nuxt.config.ts. Diese SCSS-Variablen
+// gelten für eigenes SCSS-Styling (Compile-Zeit), THEME_COLORS füttern das
+// Vuetify-Runtime-Theme. Wer Farben ändert, hält beide Stellen synchron —
+// Details in der README („Theming: THEME_COLORS vs. variables.scss").
 $brand-primary: #1976D2;
 $brand-secondary: #FF8F00;

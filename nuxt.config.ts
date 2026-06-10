@@ -10,6 +10,12 @@
 
 // Neutrale Default-Theme-Farben (Haus-Default, KEINE Brand-Palette). Konsumprojekte
 // überschreiben das Theme app-seitig via eigenem `vuetify.vuetifyOptions.theme`.
+//
+// BEKANNTES DUPLIKAT (bewusst, NICHT stillschweigend auflösen): primary/secondary
+// stehen auch als $brand-* in assets/styles/variables.scss. THEME_COLORS füttern
+// das Vuetify-Runtime-Theme, die SCSS-Variablen gelten für eigenes SCSS-Styling
+// (Compile-Zeit). Farb-Änderungen an beiden Stellen synchron halten — Details in
+// der README („Theming: THEME_COLORS vs. variables.scss").
 const THEME_COLORS = {
   primary: '#1976D2',
   secondary: '#FF8F00',

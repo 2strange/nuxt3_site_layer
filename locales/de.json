@@ -6,5 +6,10 @@
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "home": "Start"
+  },
+  "errors": {
+    "notFound": "Seite nicht gefunden",
+    "generic": "Ein Fehler ist aufgetreten",
+    "backHome": "Zur Startseite"
   }
 }

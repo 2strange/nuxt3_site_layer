@@ -3,7 +3,7 @@
 Alle nennenswerten Änderungen am Layer. Konsumprojekte pinnen am besten auf den
 jeweiligen Release-Tag (`extends: ['github:2strange/nuxt3_site_layer#v0.1.2']`).
 
-## v0.1.3 — 2026-06-10
+## v0.1.3 — 2026-06-12
 
 - **fix (Build-Blocker):** Konsumenten-Build brach bei `nuxt prepare`/`nuxt generate`
   mit `TSConfckParseError: failed to resolve "extends":"./.nuxt/tsconfig.json" in

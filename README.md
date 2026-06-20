@@ -16,7 +16,6 @@ oder Editor. Schwester des vollen [`nuxt3_layer`](../nuxt3_layer), der die App-S
   `modules` + `vuetify.vuetifyOptions`) — übernimmt createVuetify, Auto-Import/
   Treeshaking und die **korrekte SSR-Style-Emission** beim Prerender.
 - **i18n** (`@nuxtjs/i18n`, de Default ohne Prefix / en unter `/en`) + `LanguageSwitcher`.
-- **@nuxt/content** für versioniertes Markdown (kein CMS).
 - **SEO** (seit v0.2.0) via **`@nuxtjs/seo`**: Sitemap (+ i18n-hreflang), dynamische
   OG-Images (neutrales Default-Template + Live-Preview), schema.org (Organization/
   WebSite aus Config), robots — zero-config mit neutralen Defaults. Siehe §SEO.
@@ -27,6 +26,12 @@ oder Editor. Schwester des vollen [`nuxt3_layer`](../nuxt3_layer), der die App-S
 
 Auth, JWT, Pinia-Auth-Store, API-Client, RichText-Editor, Tracking/Analytics.
 Eine Marketing-Seite braucht das nicht (Datensparsamkeit).
+
+**Seit v0.3.0 auch kein `@nuxt/content`** mehr: Der Layer nutzte es nie selbst,
+erzwang es aber auf jeden Consumer und zog dabei das alte `@unhead/vue@1` herein
+(via `@vueuse/head`), das mit `@nuxtjs/seo` (braucht `@unhead/vue@2`) kollidierte.
+Wer Markdown-Content will, bringt `@nuxt/content` **selbst** mit — siehe „Content
+(optional)" unter *Verwenden*.
 
 ## Verwenden
 
@@ -40,10 +45,28 @@ export default defineNuxtConfig({
 ```
 
 Das Projekt braucht die Layer-Dependencies (vuetify, vuetify-nuxt-module,
-@nuxt/content, @nuxtjs/i18n, @mdi/font, vue, vue-router) in seiner eigenen
+@nuxtjs/i18n, @nuxtjs/seo, @mdi/font, vue, vue-router) in seiner eigenen
 `package.json` — siehe hiesige
-`package.json`. Eigene `pages/`, `content/<locale>/`, `locales/{de,en}.json`,
-`layouts/default.vue` und `app.config.ts` **überschreiben/mergen** mit dem Layer.
+`package.json`. Eigene `pages/`, `locales/{de,en}.json`, `layouts/default.vue`
+und `app.config.ts` **überschreiben/mergen** mit dem Layer.
+
+### Content (optional, im Projekt)
+
+`@nuxt/content` ist **nicht** im Layer (seit v0.3.0). Wer Markdown-Seiten will,
+nimmt es in die **eigene** `package.json` + `nuxt.config` auf — und steuert damit
+seine eigene Version:
+
+```ts
+// nuxt.config.ts des Projekts
+export default defineNuxtConfig({
+  extends: ['../nuxt3_site_layer'],
+  modules: ['@nuxt/content'],                                 // zusätzlich zu den Layer-Modulen
+  content: { locales: ['de', 'en'], defaultLocale: 'de' },    // @nuxt/content v2; bei v3: content.config.ts
+})
+```
+
+`content/<locale>/` liegt dann im Projekt. Bei v3 ersetzt eine `content.config.ts`
+(Collections) den inline `content`-Block, und `queryCollection()` ersetzt `queryContent()`.
 
 ## SEO (`@nuxtjs/seo`) — seit v0.2.0
 
@@ -64,8 +87,8 @@ Projekt. **Nichts Marken-Spezifisches steckt im Layer.**
 
 ### Was automatisch passiert
 
-- **Sitemap** (`/sitemap.xml`) aus deinen Routen + `@nuxt/content`, inkl.
-  **i18n-hreflang-Alternates** (de ohne Prefix, en unter `/en`) — zero-config.
+- **Sitemap** (`/sitemap.xml`) aus deinen Routen (+ `@nuxt/content`, falls im
+  Projekt), inkl. **i18n-hreflang-Alternates** (de ohne Prefix, en unter `/en`).
 - **robots.txt** generiert.
 - **schema.org** `Organization` + `WebSite` global aus dem `jsonLD`-Config-Block
   (s.u.), via `composables/useSiteSchema.ts` in `app.vue`.

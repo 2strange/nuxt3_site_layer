@@ -3,6 +3,29 @@
 Alle nennenswerten Änderungen am Layer. Konsumprojekte pinnen am besten auf den
 jeweiligen Release-Tag (`extends: ['github:2strange/nuxt3_site_layer#v0.1.2']`).
 
+## v0.3.0 — 2026-06-20
+
+**BREAKING (CMS raus): `@nuxt/content` aus dem Layer entfernt.** Der Layer nutzte
+`@nuxt/content` selbst nie (kein `content/`, kein `queryContent`), erzwang es aber
+auf jeden Consumer — und zog dabei über `@vueuse/head` das alte `@unhead/vue@1`
+herein. Das kollidierte mit dem in v0.2.0 ergänzten `@nuxtjs/seo` (dessen
+`nuxt-og-image`/`nuxt-schema-org` `@unhead/vue@2` brauchen, das Nuxt 3.21 ohnehin
+schon mitbringt). Entfernen löst den Konflikt **an der Wurzel** — kein
+`@nuxtjs/seo`-Downgrade nötig.
+
+- **breaking:** `@nuxt/content` aus `dependencies`, `modules` und dem `content`-
+  Config-Block entfernt. **Migration für Consumer mit Markdown-Content:**
+  `@nuxt/content` in die **eigene** `package.json` + `modules` aufnehmen und den
+  `content`-Block (bzw. bei v3 `content.config.ts`) selbst setzen. Vorteil: jedes
+  Projekt steuert seine **eigene** Content-Version (v2 oder v3) — die bisher vom
+  Layer erzwungene v2 entfällt (behebt u.a. die v2/v3-Kollision bei Consumern, die
+  schon auf v3 sind, z.B. validlearn).
+- **fix (dep-pin):** `@nuxtjs/seo` von `^3.0.0` auf **`~3.1.0`** gepinnt. `3.1.0`
+  ist die **letzte 3.x-Linie auf Nuxt 3 / `@nuxt/kit@^3`**; ab `3.2.0` verlangt das
+  Modul `@nuxt/kit@^4` (= Nuxt 4). Die moderne SEO (og-image@5/schema-org@5,
+  dynamische Satori-OG) bleibt vollständig erhalten. Beim späteren Wechsel des
+  Layers auf Nuxt 4 dann auf `@nuxtjs/seo@3.4+`/`5.x` hochziehen.
+
 ## v0.2.0 — 2026-06-20
 
 **SEO via `@nuxtjs/seo`** — der Site-Layer (statische Marketing-/Produkt-Seiten)

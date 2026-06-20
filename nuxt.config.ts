@@ -1,7 +1,7 @@
 // Minimaler Nuxt-3-Layer für STATISCHE Marketing-/Produkt-Seiten.
 // Bringt den präsentationalen Haus-Stil OHNE Auth/JWT/Pinia-Auth/API-Client/Editor:
 // Vuetify 3 (via offiziellem vuetify-nuxt-module), i18n (de Default / en),
-// @nuxt/content, LanguageSwitcher, Base-Styles, error.vue.
+// LanguageSwitcher, Base-Styles, error.vue.
 // Einbinden via `extends: ['../nuxt3_site_layer']` in der nuxt.config des Projekts.
 //
 // WICHTIG: frei von projektspezifischen Werten (URL, App-Name, Port, Brand-Farben)
@@ -39,7 +39,6 @@ export default defineNuxtConfig({
   // erkennt die i18n-Integration (hreflang-Alternates, per-Locale-URLs) nur, wenn
   // i18n vorher registriert ist.
   modules: [
-    '@nuxt/content',
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
     'vuetify-nuxt-module',
@@ -58,8 +57,8 @@ export default defineNuxtConfig({
     name: process.env.NUXT_SITE_NAME || process.env.NUXT_PUBLIC_APP_NAME || '',
   },
 
-  // Sitemap + Robots laufen zero-config (Routen + @nuxt/content + i18n-hreflang
-  // automatisch). nuxt-og-image: Default-Template-Komponente liegt in
+  // Sitemap + Robots laufen zero-config (Routen + i18n-hreflang automatisch).
+  // nuxt-og-image: Default-Template-Komponente liegt in
   // components/OgImage/Default.satori.vue, site-weit gesetzt in app.vue.
   ogImage: {
     defaults: { width: 1200, height: 630 },
@@ -102,12 +101,6 @@ export default defineNuxtConfig({
     restructureDir: false,
     langDir: 'locales',
     detectBrowserLanguage: { useCookie: true, cookieKey: 'i18n_redirected', redirectOn: 'root' },
-  },
-
-  // Markdown-Inhalte (kein CMS) — content/ liegt im konsumierenden Projekt.
-  content: {
-    locales: ['de', 'en'],
-    defaultLocale: 'de',
   },
 
   typescript: { strict: false },

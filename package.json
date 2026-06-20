@@ -13,15 +13,18 @@
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
-    "@nuxtjs/i18n": "^9.5.6",
-    "@nuxtjs/seo": "~3.1.0",
+    "@nuxtjs/i18n": "^10.4.0",
+    "@nuxtjs/seo": "^5.3.0",
+    "nuxt-og-image": "^6.6.0",
+    "nuxt-schema-org": "^6.2.1",
+    "nuxt-seo-utils": "^8.3.1",
     "vue": "^3.5.13",
     "vue-router": "^4.4.5",
     "vuetify": "^3.7.5",
-    "vuetify-nuxt-module": "^0.19.5"
+    "vuetify-nuxt-module": "^1.0.0-rc.1"
   },
   "devDependencies": {
-    "nuxt": "^3.14.0",
+    "nuxt": "^4.4.0",
     "sass-embedded": "^1.81.0",
     "typescript": "^5.6.3"
   }

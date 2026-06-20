@@ -29,6 +29,10 @@ const THEME_COLORS = {
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
 
+  // [pilot/nuxt4 — Stage 0a] Nuxt-4-Defaults früh opten (app/-srcDir, neue Daten-/
+  // Head-Defaults) auf Nuxt 3.21, OHNE Versions-Bump — reine Voraufklärung.
+  future: { compatibilityVersion: 4 },
+
   // Vuetify 3 via OFFIZIELLES Modul. Ersetzt das frühere handgerollte Setup
   // (vite-plugin-vuetify-Hook + manuelles createVuetify-Plugin), das beim
   // SSR/Prerender Vuetifys globale main.sass (.v-application font-family + Grid/

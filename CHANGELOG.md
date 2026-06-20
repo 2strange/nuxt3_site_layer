@@ -3,6 +3,43 @@
 Alle nennenswerten Änderungen am Layer. Konsumprojekte pinnen am besten auf den
 jeweiligen Release-Tag (`extends: ['github:2strange/nuxt3_site_layer#v0.1.2']`).
 
+## v0.2.0 — 2026-06-20
+
+**SEO via `@nuxtjs/seo`** — der Site-Layer (statische Marketing-/Produkt-Seiten)
+bekommt moderne, ergebnis-starke SEO: Sitemap, dynamische OG-Images, schema.org
+und robots. Bewusster Gegenpol zum lean App-Layer (`nuxt3_layer`): hier **darf**
+das Modul samt Sub-Modulen rein, weil Static/Content-Seiten genau davon leben.
+Additiv + Zero-Config: bestehende Consumer ohne SEO-Daten bekommen valide,
+neutrale Defaults, sonst null Bruch. (Branch `claude`.)
+
+- **feat:** `@nuxtjs/seo@^3.0.0` als Modul verdrahtet (Nuxt-3.16+-kompatibel;
+  bündelt `@nuxtjs/sitemap` + `nuxt-og-image` + `nuxt-schema-org` +
+  `@nuxtjs/robots` + `nuxt-seo-utils` + `nuxt-site-config` + `nuxt-link-checker`).
+  ⚠️ **Modul-Reihenfolge:** `@nuxtjs/i18n` steht **vor** `@nuxtjs/seo` (nötig für
+  die hreflang-/per-Locale-Integration von nuxt-site-config).
+- **feat (Sitemap + Robots):** zero-config aus Routen + `@nuxt/content`; i18n-
+  **hreflang-Alternates** automatisch (de Default ohne Prefix, en unter `/en`).
+- **feat (site config, neutral):** `site.{url,name}` als Single-Source-of-Truth,
+  **gebrückt** auf die schon vorhandenen Layer-Keys (`NUXT_PUBLIC_APP_URL`/
+  `-_NAME` → `site.url`/`site.name`) → Zero-Config-Drop-in, kein neuer Key nötig.
+  Explizites `NUXT_SITE_URL`/eigener `site`-Block gewinnt (Precedence).
+- **feat (OG-Image, dynamisch + Preview):** neutrale Default-Template-Komponente
+  `components/OgImage/Default.satori.vue` (brand-los, 1200×630, Platzhalter —
+  Consumer rebrandet via Override). Site-weit gesetzt via `defineOgImage('Default')`
+  in `app.vue` → **jede** Seite kriegt ein OG-Bild; Pages überschreiben per-Page.
+  Dev-Preview/Playground vom og-image-Modul aktiv.
+- **feat (schema.org, config-getrieben):** neuer **per-Locale `jsonLD`-Block** in
+  `app.config.ts` (SELBE neutrale Shape wie der App-Layer, für Konsistenz) —
+  `defaultTitle`/`defaultDesc`/`websiteName`/`websiteDesc`/`organisation`/
+  `inLanguage`/`sameAs`/`logo` + `company.ogImage`. `composables/useSiteSchema.ts`
+  liest den Block (aktive Locale) und emittiert globale `Organization`+`WebSite`-
+  Nodes via `useSchemaOrg`, aufgerufen in `app.vue`. Content-Seiten setzen
+  per-Artikel `useSchemaOrg([defineArticle(...)])` reaktiv (typed; nicht im Layer).
+- **docs:** README §SEO (was drin ist + Consumer-Setup in 3 Schritten +
+  per-Artikel-Schema/OG-Bild), CLAUDE.md-Abschnitt.
+- **deps:** `@nuxtjs/seo` in `dependencies`. *(Install + echter Build-/OG-Verify =
+  Austin/Tim — der Layer wurde nicht selbst gebaut, kein dev-Server.)*
+
 ## v0.1.3 — 2026-06-12
 
 - **fix (Build-Blocker):** Konsumenten-Build brach bei `nuxt prepare`/`nuxt generate`

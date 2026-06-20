@@ -35,11 +35,35 @@ export default defineNuxtConfig({
   // Utilities) NICHT ins ausgelieferte CSS emittierte → ungestylte (Serif)
   // Static-Builds. Das Modul macht die SSR-Style-Emission korrekt out-of-the-box
   // (Auto-Import/Treeshaking inklusive).
+  // ⚠️ Reihenfolge: @nuxtjs/i18n MUSS vor @nuxtjs/seo stehen — nuxt-site-config
+  // erkennt die i18n-Integration (hreflang-Alternates, per-Locale-URLs) nur, wenn
+  // i18n vorher registriert ist.
   modules: [
     '@nuxt/content',
     '@nuxtjs/i18n',
+    '@nuxtjs/seo',
     'vuetify-nuxt-module',
   ],
+
+  // --- SEO (@nuxtjs/seo: sitemap + og-image + schema-org + robots + seo-utils) ---
+  // site = Single Source of Truth für nuxt-site-config (URL/Name in Sitemap, OG,
+  // schema.org @ids). NEUTRAL: keine echten Werte hier. nuxt-site-config liest in
+  // dieser Reihenfolge: CI-Env → dieser `site`-Key → runtimeConfig.public.site /
+  // NUXT_SITE_* Env. Zero-Config-Bridge: wir spiegeln die Layer-Env-Keys
+  // (NUXT_PUBLIC_APP_URL/-_NAME, die Konsumenten ohnehin für appUrl/appName setzen)
+  // auf site.url/site.name. Ein explizites NUXT_SITE_URL bzw. ein eigener `site`-
+  // Block im Projekt gewinnt (höhere Precedence). Build-Zeit-Eval, daher process.env.
+  site: {
+    url: process.env.NUXT_SITE_URL || process.env.NUXT_PUBLIC_APP_URL || '',
+    name: process.env.NUXT_SITE_NAME || process.env.NUXT_PUBLIC_APP_NAME || '',
+  },
+
+  // Sitemap + Robots laufen zero-config (Routen + @nuxt/content + i18n-hreflang
+  // automatisch). nuxt-og-image: Default-Template-Komponente liegt in
+  // components/OgImage/Default.satori.vue, site-weit gesetzt in app.vue.
+  ogImage: {
+    defaults: { width: 1200, height: 630 },
+  },
 
   vuetify: {
     vuetifyOptions: {

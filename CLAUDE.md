@@ -25,8 +25,17 @@ baut, nimmt diesen hier.
   default `light` — Apps überschreiben via eigenem `vuetify.vuetifyOptions.theme`.
 - i18n-Setup + `components/LanguageSwitcher.vue`.
 - `@nuxt/content`-Setup (content/ liegt im Projekt).
+- **SEO via `@nuxtjs/seo`** (seit v0.2.0): Sitemap (+i18n-hreflang), dynamische
+  OG-Images, schema.org, robots. ⚠️ `@nuxtjs/i18n` **vor** `@nuxtjs/seo` in
+  `modules` (Pflicht für die nuxt-site-config-i18n-Integration). `site.{url,name}`
+  neutral, gebrückt auf `NUXT_PUBLIC_APP_URL/-_NAME`. schema.org-Defaults aus dem
+  per-Locale **`jsonLD`-Block** in `app.config.ts` (gleiche Shape wie App-Layer) →
+  `composables/useSiteSchema.ts` (in `app.vue`). OG-Default-Template
+  `components/OgImage/Default.satori.vue` (neutral, Satori, site-weit via
+  `defineOgImage('Default')` in `app.vue`). **Gegenpol zum lean App-Layer** — hier
+  ist der volle Stack gewollt (Static/Content-Seiten). Details: README §SEO.
 - `assets/styles/{variables,app}.scss`, `error.vue`, minimales `layouts/default.vue`,
-  `app.config.ts` (Firmendaten-Defaults).
+  `app.config.ts` (Firmendaten- + `jsonLD`-SEO-Defaults).
 
 ## Regeln für konsumierende Projekte
 

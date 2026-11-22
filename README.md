@@ -158,7 +158,7 @@ useSeoMeta({
 })
 
 // Per-Artikel OG-Bild (überschreibt das site-weite Default-Template):
-defineOgImage('Default', {
+defineOgImageComponent('Default', {
   title: doc.value?.title,
   description: doc.value?.description,
 })
@@ -176,8 +176,15 @@ useSchemaOrg([
 </script>
 ```
 
-`defineArticle`/`defineWebPage`/`useSchemaOrg`/`defineOgImage` sind von
+`defineArticle`/`defineWebPage`/`useSchemaOrg`/`defineOgImageComponent` sind von
 `@nuxtjs/seo` auto-importiert (kein Import nötig).
+
+## Styles: `assets/styles/app.scss` im Projekt
+
+Die Layer-`nuxt.config` lädt `~/assets/styles/app.scss`. `~` zeigt dabei auf das
+**Konsumprojekt**, nicht auf den Layer. Jedes Projekt braucht also eine eigene
+`assets/styles/app.scss`, sonst antwortet `nuxt dev` mit 500. Für den Haus-Stil reicht
+eine leere Datei oder der Inhalt der Layer-Datei als Startpunkt.
 
 ## Theming: THEME_COLORS vs. variables.scss
 

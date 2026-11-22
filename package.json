@@ -1,6 +1,6 @@
 {
   "name": "nuxt3-site-layer",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "Minimaler Nuxt 3 Layer für statische Marketing-/Produkt-Seiten — Vuetify 3, i18n, SEO (@nuxtjs/seo), ohne Auth/API/Editor/CMS. Einbinden via extends: ['../nuxt3_site_layer'].",

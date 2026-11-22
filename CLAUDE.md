@@ -37,7 +37,7 @@ Config-Block auf — und steuert damit seine eigene Version (v2 **oder** v3).
   per-Locale **`jsonLD`-Block** in `app.config.ts` (gleiche Shape wie App-Layer) →
   `composables/useSiteSchema.ts` (in `app.vue`). OG-Default-Template
   `components/OgImage/Default.satori.vue` (neutral, Satori, site-weit via
-  `defineOgImage('Default')` in `app.vue`). **Gegenpol zum lean App-Layer** — hier
+  `defineOgImageComponent('Default')` in `app.vue`). **Gegenpol zum lean App-Layer** — hier
   ist der volle Stack gewollt (Static-/Marketing-Seiten). Details: README §SEO.
 - `assets/styles/{variables,app}.scss`, `error.vue`, minimales `layouts/default.vue`,
   `app.config.ts` (Firmendaten- + `jsonLD`-SEO-Defaults).

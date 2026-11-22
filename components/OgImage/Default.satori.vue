@@ -6,7 +6,7 @@
   (colors, logo, fonts). Nothing project-specific is hardcoded here.
 
   Props: `title`/`description` are auto-filled by nuxt-og-image from the page's
-  resolved SEO meta (or pass them via `defineOgImage('Default', { title, … })`);
+  resolved SEO meta (or pass them via `defineOgImageComponent('Default', { title, … })`);
   `siteName` defaults to the site config name.
 
   ⚠️ Satori renders a SUBSET of CSS: every container needs `display: flex`,

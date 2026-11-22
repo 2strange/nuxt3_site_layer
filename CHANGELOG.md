@@ -3,6 +3,16 @@
 Alle nennenswerten Änderungen am Layer. Konsumprojekte pinnen am besten auf den
 jeweiligen Release-Tag (`extends: ['github:2strange/nuxt3_site_layer#v0.1.2']`).
 
+## v0.3.1 — 2026-11-22
+
+- **fix (OG-Image, SSR 500):** `app.vue` rief `defineOgImage('Default')`. Seit
+  nuxt-og-image 5 (über `@nuxtjs/seo` ~3.1) nimmt `defineOgImage` ein Options-Objekt,
+  der String führte zu SSR 500 `Cannot create property 'emojis' on string 'Default'`.
+  Jetzt `defineOgImageComponent('Default')`; README-Beispiel ebenso. (Fund KeyHub-Bob
+  beim neuen Consumer matzdorf-website.)
+- **docs:** README-Abschnitt zu `assets/styles/app.scss`: das Projekt braucht eine eigene
+  Datei (`~` in der Layer-Config zeigt aufs Projekt).
+
 ## v0.3.0 — 2026-06-20
 
 **BREAKING (CMS raus): `@nuxt/content` aus dem Layer entfernt.** Der Layer nutzte

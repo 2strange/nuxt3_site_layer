@@ -10,5 +10,5 @@
 //  - a site-wide default OG image (neutral template; pages override per-page).
 // Both are driven by consumer config — nothing brand-specific lives here.
 useSiteSchema()
-defineOgImage('Default')
+defineOgImageComponent('Default')
 </script>
